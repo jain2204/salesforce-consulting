@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architect-Led Salesforce Consulting | Enterprise Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        :root {
+            --salesforce-blue: #0070D2;
+            --salesforce-slate: #16325C;
+            --salesforce-light: #F3F3F3;
+        }
+
+        body {
+            background-color: #FFFFFF;
+            color: #16325C;
+        }
+
+        .sf-blue {
+            color: #0070D2;
+        }
+
+        .sf-blue-bg {
+            background-color: #0070D2;
+        }
+
+        .sf-slate {
+            color: #16325C;
+        }
+
+        .sf-slate-bg {
+            background-color: #16325C;
+        }
+
+        .sf-light-bg {
+            background-color: #F3F3F3;
+        }
+
+        /* Glass Effect */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 112, 210, 0.1);
+            box-shadow: 0 8px 32px rgba(22, 50, 92, 0.08);
+        }
+
+        /* Architect Animated Gradient */
+        @keyframes architectPulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(0, 112, 210, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(0, 112, 210, 0);
+            }
+        }
+
+        .architect-pulse {
+            animation: architectPulse 2s infinite;
+        }
+
+        /* Smooth Fade In */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .animate-fade-in-1 {
+            animation: fadeInUp 0.8s ease-out 0.1s forwards;
+            opacity: 0;
+        }
+
+        .animate-fade-in-2 {
+            animation: fadeInUp 0.8s ease-out 0.2s forwards;
+            opacity: 0;
+        }
+
+        .animate-fade-in-3 {
+            animation: fadeInUp 0.8s ease-out 0.3s forwards;
+            opacity: 0;
+        }
+
+        /* Card Hover Effect */
+        .case-study-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-left: 4px solid transparent;
+        }
+
+        .case-study-card:hover {
+            transform: translateY(-8px);
+            border-left-color: #0070D2;
+            box-shadow: 0 20px 40px rgba(0, 112, 210, 0.15);
+        }
+
+        /* Sticky Header on Scroll */
+        .navbar-scroll {
+            transition: all 0.3s ease;
+        }
+
+        .navbar-scroll.scrolled {
+            background: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 2px 8px rgba(22, 50, 92, 0.1);
+        }
+
+        /* Tech Stack Icon Container */
+        .tech-icon {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #F3F3F3 0%, #FFFFFF 100%);
+            transition: all 0.3s ease;
+            font-size: 32px;
+        }
+
+        .tech-icon:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 112, 210, 0.15);
+            background: linear-gradient(135deg, #0070D2 0%, #0059B3 100%);
+            color: white;
+        }
+
+        /* Form Styling */
+        .form-input {
+            background: #F3F3F3;
+            border: 1px solid #E8E8E8;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            background: white;
+            border-color: #0070D2;
+            box-shadow: 0 0 0 3px rgba(0, 112, 210, 0.1);
+        }
+
+        /* Button Styling */
+        .btn-primary {
+            background-color: #0070D2;
+            color: white;
+            font-weight: 600;
+            padding: 14px 32px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background-color: #0059B3;
+            box-shadow: 0 8px 20px rgba(0, 112, 210, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Overlay */
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(0, 112, 210, 0.1) 0%, rgba(22, 50, 92, 0.1) 100%);
+        }
+
+        /* Architect Badge */
+        .architect-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #0070D2 0%, #0059B3 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #16325C;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sticky Navigation -->
+    <nav class="navbar-scroll fixed w-full top-0 z-50 bg-white transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-2">
+                    <div class="text-2xl font-bold">
+                        <span class="sf-blue">Architect</span><span class="sf-slate">SF</span>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex gap-8">
+                    <a href="#architect-advantage" class="text-sm font-medium text-gray-700 hover:sf-blue transition">Expertise</a>
+                    <a href="#case-studies" class="text-sm font-medium text-gray-700 hover:sf-blue transition">Case Studies</a>
+                    <a href="#stack" class="text-sm font-medium text-gray-700 hover:sf-blue transition">Our Stack</a>
+                    <a href="#contact" class="text-sm font-medium text-gray-700 hover:sf-blue transition">Contact</a>
+                </div>
+
+                <button class="btn-primary text-sm">
+                    Schedule Discovery
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 hero-overlay">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="animate-fade-in">
+                    <div class="mb-6">
+                        <span class="architect-badge">Enterprise Architects</span>
+                    </div>
+                    <h1 class="text-5xl lg:text-6xl font-bold sf-slate mb-6 leading-tight">
+                        Architect-Led Salesforce <span class="sf-blue">Transformation</span>
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8 leading-relaxed max-w-lg">
+                        7+ years of enterprise expertise. Zero compromise on architecture, scalability, or code quality. Fortune 500 proven.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="btn-primary">
+                            Request Discovery Session
+                        </button>
+                        <button class="px-8 py-3 border-2 border-gray-300 text-gray-700 font-semibold rounded-lg hover:border-blue-500 hover:text-blue-600 transition">
+                            View Our Work
+                        </button>
+                    </div>
+                    
+                    <!-- Trust Signals -->
+                    <div class="flex flex-wrap gap-8 mt-12 text-sm">
+                        <div>
+                            <div class="text-3xl font-bold sf-blue">50+</div>
+                            <div class="text-gray-600">Successful Projects</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold sf-blue">Fortune 500</div>
+                            <div class="text-gray-600">Client Base</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold sf-blue">7+</div>
+                            <div class="text-gray-600">Years Expertise</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual -->
+                <div class="animate-fade-in-1 hidden lg:block">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-100 to-slate-100 rounded-2xl transform rotate-3"></div>
+                        <div class="relative bg-gradient-to-br from-blue-50 to-slate-50 rounded-2xl p-8 border border-blue-200">
+                            <div class="space-y-6">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-lg sf-blue-bg flex items-center justify-center text-white text-xl">🏗️</div>
+                                    <div>
+                                        <div class="font-bold text-gray-900">Architect-Led</div>
+                                        <div class="text-sm text-gray-600">Enterprise design from day one</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-lg sf-blue-bg flex items-center justify-center text-white text-xl">⚙️</div>
+                                    <div>
+                                        <div class="font-bold text-gray-900">Governor Limits Mastery</div>
+                                        <div class="text-sm text-gray-600">Optimized at scale</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-lg sf-blue-bg flex items-center justify-center text-white text-xl">✨</div>
+                                    <div>
+                                        <div class="font-bold text-gray-900">Clean Code Principles</div>
+                                        <div class="text-sm text-gray-600">SOLID architecture guaranteed</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-lg sf-blue-bg flex items-center justify-center text-white text-xl">🔐</div>
+                                    <div>
+                                        <div class="font-bold text-gray-900">Security & Compliance</div>
+                                        <div class="text-sm text-gray-600">Enterprise-grade protection</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architect Advantage Section -->
+    <section id="architect-advantage" class="py-20 sf-light-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="architect-badge">Why Choose Architects</span>
+                <h2 class="section-title text-center mt-6">The Architect Advantage</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Standard implementation partners follow playbooks. Architects engineer solutions designed for your organization's future, not just today's requirements.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Advantage 1 -->
+                <div class="glass-effect p-8 rounded-xl animate-fade-in-1">
+                    <div class="text-4xl mb-4">🏗️</div>
+                    <h3 class="text-xl font-bold sf-slate mb-4">Enterprise Scalability</h3>
+                    <p class="text-gray-600 mb-4">
+                        We design systems that scale to millions of records, complex org hierarchies, and multi-instance landscapes. Governor Limits are taught from day one.
+                    </p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li>✓ SOQL optimization for billions of requests</li>
+                        <li>✓ Batch/Queueable architecture mastery</li>
+                        <li>✓ Flow Governor Limit strategies</li>
+                    </ul>
+                </div>
+
+                <!-- Advantage 2 -->
+                <div class="glass-effect p-8 rounded-xl animate-fade-in-2">
+                    <div class="text-4xl mb-4">⚙️</div>
+                    <h3 class="text-xl font-bold sf-slate mb-4">Clean Code Principles</h3>
+                    <p class="text-gray-600 mb-4">
+                        SOLID principles aren't optional. Every line of code is engineered for maintainability, testability, and long-term ownership.
+                    </p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li>✓ 100% test coverage requirements</li>
+                        <li>✓ Design patterns (Factory, Observer, Singleton)</li>
+                        <li>✓ Zero technical debt handoff</li>
+                    </ul>
+                </div>
+
+                <!-- Advantage 3 -->
+                <div class="glass-effect p-8 rounded-xl animate-fade-in-3">
+                    <div class="text-4xl mb-4">🔮</div>
+                    <h3 class="text-xl font-bold sf-slate mb-4">Future-Proof Architecture</h3>
+                    <p class="text-gray-600 mb-4">
+                        Your solution is engineered for tomorrow's business needs. Certified Architects ensure decisions align with Salesforce's strategic direction.
+                    </p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li>✓ Migration path planning</li>
+                        <li>✓ Cloud adoption roadmaps</li>
+                        <li>✓ Strategic product consultation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies Section -->
+    <section id="case-studies" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="architect-badge">Proven Track Record</span>
+                <h2 class="section-title text-center mt-6">Case Studies</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Enterprise solutions that have transformed how Fortune 500 companies operate, scale, and innovate on the Salesforce platform.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Case Study 1 -->
+                <div class="case-study-card glass-effect p-8 rounded-xl">
+                    <div class="inline-flex items-center justify-center w-12 h-12 sf-blue-bg rounded-lg mb-6">
+                        <span class="text-xl text-white">🌍</span>
+                    </div>
+                    <h3 class="text-2xl font-bold sf-slate mb-4">Global Org Consolidation</h3>
+                    <p class="text-gray-600 mb-6">
+                        <strong>Fortune 500 Financial Services Company</strong><br>
+                        Merged 12 regional Salesforce orgs into a unified global instance supporting 50,000+ users across 8 countries.
+                    </p>
+                    
+                    <div class="bg-slate-50 rounded-lg p-6 mb-6">
+                        <h4 class="font-bold text-gray-900 mb-4">The Challenge</h4>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li>• Data inconsistency across 12 instances</li>
+                            <li>• Custom code sprawl (500+ Apex classes)</li>
+                            <li>• Zero downtime requirement</li>
+                            <li>• Regulatory compliance across regions</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-blue-50 rounded-lg p-6 mb-6">
+                        <h4 class="font-bold text-gray-900 mb-4">Our Architect Solution</h4>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li>• Designed unified data model using Entity-Relationship Architecture</li>
+                            <li>• Refactored 500 classes to 120 using design patterns</li>
+                            <li>• Created zero-downtime migration strategy with real-time sync</li>
+                            <li>• Implemented multi-region compliance framework</li>
+                            <li>• Achieved 40% reduction in Governor Limit issues</li>
+                        </ul>
+                    </div>
+
+                    <div class="pt-4 border-t border-gray-200">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <div class="text-2xl font-bold sf-blue">6 months</div>
+                                <div class="text-sm text-gray-600">Execution time</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold sf-blue">50K</div>
+                                <div class="text-sm text-gray-600">Users migrated</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case Study 2 -->
+                <div class="case-study-card glass-effect p-8 rounded-xl">
+                    <div class="inline-flex items-center justify-center w-12 h-12 sf-blue-bg rounded-lg mb-6">
+                        <span class="text-xl text-white">📊</span>
+                    </div>
+                    <h3 class="text-2xl font-bold sf-slate mb-4">Revenue Cloud + CPQ Implementation</h3>
+                    <p class="text-gray-600 mb-6">
+                        <strong>Tech Company - Cloud Services Division</strong><br>
+                        Built sophisticated Revenue Cloud platform with multi-currency CPQ, complex discount logic, and 5,000+ SKU catalog.
+                    </p>
+                    
+                    <div class="bg-slate-50 rounded-lg p-6 mb-6">
+                        <h4 class="font-bold text-gray-900 mb-4">The Challenge</h4>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li>• 150+ discount rules across regions</li>
+                            <li>• Real-time revenue recognition (ASC 606)</li>
+                            <li>• Multi-currency order handling</li>
+                            <li>• Apex callout limits (Gov Limit nightmare)</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-blue-50 rounded-lg p-6 mb-6">
+                        <h4 class="font-bold text-gray-900 mb-4">Our Architect Solution</h4>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li>• Designed CPQ calculation engine using Async Apex + Platform Events</li>
+                            <li>• Built LWC calculator with 60% load time improvement</li>
+                            <li>• Implemented event-driven revenue recognition</li>
+                            <li>• Created Apex batch jobs for scalable discount evaluation</li>
+                            <li>• Delivered $40M+ order processing capability</li>
+                        </ul>
+                    </div>
+
+                    <div class="pt-4 border-t border-gray-200">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <div class="text-2xl font-bold sf-blue">4 months</div>
+                                <div class="text-sm text-gray-600">Time to live</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold sf-blue">$40M</div>
+                                <div class="text-sm text-gray-600">Annual throughput</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case Study 3 -->
+                <div class="case-study-card glass-effect p-8 rounded-xl lg:col-span-1">
+                    <div class="inline-flex items-center justify-center w-12 h-12 sf-blue-bg rounded-lg mb-6">
+                        <span class="text-xl text-white">🔗</span>
+                    </div>
+                    <h3 class="text-2xl font-bold sf-slate mb-4">Enterprise Integration Hub</h3>
+                    <p class="text-gray-600 mb-6">
+                        <strong>Manufacturing Company</strong><br>
+                        Connected Salesforce with legacy ERP, NetSuite, Workday, and custom on-prem systems using MuleSoft Anypoint.
+                    </p>
+                    
+                    <div class="bg-slate-50 rounded-lg p-6 mb-6">
+                        <h4 class="font-bold text-gray-900 mb-4">The Challenge</h4>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li>• 8 legacy systems with no APIs</li>
+                            <li>• Real-time order-to-cash sync requirements</li>
+                            <li>• Data transformation complexity</li>
+                            <li>• 99.99% uptime requirement</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-blue-50 rounded-lg p-6 mb-6">
+                        <h4 class="font-bold text-gray-900 mb-4">Our Architect Solution</h4>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li>• Architected MuleSoft integration patterns</li>
+                            <li>• Built Salesforce REST APIs + event publishing</li>
+                            <li>• Designed fault tolerance with circuit breakers</li>
+                            <li>• Implemented Platform Events for async processing</li>
+                            <li>• Achieved 99.99% uptime SLA</li>
+                        </ul>
+                    </div>
+
+                    <div class="pt-4 border-t border-gray-200">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <div class="text-2xl font-bold sf-blue">8</div>
+                                <div class="text-sm text-gray-600">Systems integrated</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold sf-blue">99.99%</div>
+                                <div class="text-sm text-gray-600">Uptime SLA</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Stack Section -->
+    <section id="stack" class="py-20 sf-light-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="architect-badge">Technical Arsenal</span>
+                <h2 class="section-title text-center mt-6">Our Stack</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Enterprise-grade technologies trusted by Fortune 500 companies to deliver scalable, maintainable, and powerful Salesforce solutions.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+                <!-- Apex -->
+                <div class="text-center animate-fade-in-1">
+                    <div class="tech-icon mx-auto mb-4">⚙️</div>
+                    <h4 class="font-bold text-gray-900 mb-2">Apex</h4>
+                    <p class="text-sm text-gray-600">Advanced backend logic, batch processing, and Governor Limit mastery</p>
+                </div>
+
+                <!-- LWC -->
+                <div class="text-center animate-fade-in-2">
+                    <div class="tech-icon mx-auto mb-4">⚡</div>
+                    <h4 class="font-bold text-gray-900 mb-2">LWC</h4>
+                    <p class="text-sm text-gray-600">High-performance, modern UI components with superior UX</p>
+                </div>
+
+                <!-- Flow -->
+                <div class="text-center animate-fade-in-3">
+                    <div class="tech-icon mx-auto mb-4">🔄</div>
+                    <h4 class="font-bold text-gray-900 mb-2">Flow</h4>
+                    <p class="text-sm text-gray-600">Low-code automation with complex business logic capabilities</p>
+                </div>
+
+                <!-- Health Cloud -->
+                <div class="text-center animate-fade-in-1">
+                    <div class="tech-icon mx-auto mb-4">🏥</div>
+                    <h4 class="font-bold text-gray-900 mb-2">Health Cloud</h4>
+                    <p class="text-sm text-gray-600">HIPAA-compliant patient engagement and care management</p>
+                </div>
+
+                <!-- DevOps -->
+                <div class="text-center animate-fade-in-2">
+                    <div class="tech-icon mx-auto mb-4">🚀</div>
+                    <h4 class="font-bold text-gray-900 mb-2">Copado/Gearset</h4>
+                    <p class="text-sm text-gray-600">CI/CD pipelines, automated testing, and release management</p>
+                </div>
+            </div>
+
+            <!-- Additional Technologies -->
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="glass-effect p-8 rounded-xl">
+                    <h3 class="text-lg font-bold sf-slate mb-4">Integration Technologies</h3>
+                    <div class="space-y-3 text-gray-600">
+                        <div>• <strong>MuleSoft Anypoint</strong> - Enterprise integration platform</div>
+                        <div>• <strong>REST APIs</strong> - RESTful web services architecture</div>
+                        <div>• <strong>Platform Events</strong> - Event-driven architecture</div>
+                        <div>• <strong>Change Data Capture</strong> - Real-time data synchronization</div>
+                    </div>
+                </div>
+
+                <div class="glass-effect p-8 rounded-xl">
+                    <h3 class="text-lg font-bold sf-slate mb-4">Best Practices</h3>
+                    <div class="space-y-3 text-gray-600">
+                        <div>• 100% test coverage with Apex testing framework</div>
+                        <div>• SOLID design principles and patterns</div>
+                        <div>• Security-first development approach</div>
+                        <div>• Documentation and knowledge transfer</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="architect-badge">Let's Talk</span>
+                <h2 class="section-title text-center mt-6">Schedule Your Discovery Session</h2>
+                <p class="text-lg text-gray-600">
+                    Let's discuss how architect-led design can transform your Salesforce environment
+                </p>
+            </div>
+
+            <form class="glass-effect p-12 rounded-xl space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-900 mb-2">First Name</label>
+                        <input type="text" class="form-input w-full" placeholder="Your name" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-900 mb-2">Last Name</label>
+                        <input type="text" class="form-input w-full" placeholder="Your surname" required>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-900 mb-2">Email</label>
+                    <input type="email" class="form-input w-full" placeholder="you@company.com" required>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-900 mb-2">Company</label>
+                    <input type="text" class="form-input w-full" placeholder="Your organization" required>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-900 mb-2">Project Scope</label>
+                    <select class="form-input w-full" required>
+                        <option value="">Select a scope...</option>
+                        <option value="architecture">Architecture & Design</option>
+                        <option value="implementation">Implementation</option>
+                        <option value="integration">Integration</option>
+                        <option value="optimization">Optimization & Scaling</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-900 mb-2">Tell us about your challenge</label>
+                    <textarea class="form-input w-full h-32" placeholder="Describe your project needs..." required></textarea>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <input type="checkbox" id="agree" required>
+                    <label for="agree" class="text-sm text-gray-600">
+                        I agree to receive updates about architect-led Salesforce solutions
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-primary w-full text-lg">
+                    Request Discovery Session
+                </button>
+            </form>
+
+            <!-- Contact Info -->
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div>
+                    <div class="text-3xl mb-4">📧</div>
+                    <h4 class="font-bold text-gray-900 mb-2">Email</h4>
+                    <p class="text-gray-600">hello@architectsf.com</p>
+                </div>
+                <div>
+                    <div class="text-3xl mb-4">📞</div>
+                    <h4 class="font-bold text-gray-900 mb-2">Phone</h4>
+                    <p class="text-gray-600">+1 (555) ARCHITECT</p>
+                </div>
+                <div>
+                    <div class="text-3xl mb-4">🌍</div>
+                    <h4 class="font-bold text-gray-900 mb-2">Location</h4>
+                    <p class="text-gray-600">San Francisco, CA</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="sf-slate-bg text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h4 class="font-bold text-white mb-4">About</h4>
+                    <p class="text-gray-300 text-sm">Architect-led Salesforce consulting for Enterprise. 7+ years. Fortune 500 proven.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-4">Services</h4>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li><a href="#" class="hover:text-white transition">Strategy & Architecture</a></li>
+                        <li><a href="#" class="hover:text-white transition">Implementation</a></li>
+                        <li><a href="#" class="hover:text-white transition">Integration</a></li>
+                        <li><a href="#" class="hover:text-white transition">Optimization</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-4">Company</h4>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Team</a></li>
+                        <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-4">Connect</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-gray-300 hover:text-white transition">LinkedIn</a>
+                        <a href="#" class="text-gray-300 hover:text-white transition">Twitter</a>
+                        <a href="#" class="text-gray-300 hover:text-white transition">GitHub</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center text-sm text-gray-300">
+                    <p>&copy; 2026 ArchitectSF. All rights reserved.</p>
+                    <div class="flex gap-4 mt-4 md:mt-0">
+                        <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                        <a href="#" class="hover:text-white transition">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll Effects & Interactions -->
+    <script>
+        // Navbar scroll effect
+        const navbar = document.querySelector('.navbar-scroll');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Form handling
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you! We will contact you soon to schedule your discovery session.');
+            this.reset();
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.case-study-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
